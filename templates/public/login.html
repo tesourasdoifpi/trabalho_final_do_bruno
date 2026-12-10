@@ -1,0 +1,88 @@
+{% extends "public/index.html" %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-12 col-sm-10 col-md-8 col-lg-5">
+        <div class="card border-0 shadow-lg rounded-4 p-4 p-md-5 preview-card">
+            <div class="text-center mb-4">
+                <div class="feature-icon rounded-circle p-3 mb-3">
+                    <i class="bi bi-box-arrow-in-right fs-3"></i>
+                </div>
+                <h1 class="h3 fw-bold text-navy mb-1">Acessar Conta</h1>
+                <p class="small text-secondary mb-0">
+                    Informe seu e-mail ou nome de usuário e senha para entrar.
+                </p>
+            </div>
+
+            <!-- Exibição de erros de autenticação -->
+            {% if error %}
+            <div class="alert alert-danger border-0 rounded-3 py-2 px-3 small" role="alert">
+                <i class="bi bi-exclamation-triangle-fill me-1"></i> {{ error }}
+            </div>
+            {% endif %}
+
+            <form action="/login" method="POST">
+                <!-- Campo: E-mail ou Username -->
+                <div class="mb-3">
+                    <label for="identificador" class="form-label fw-semibold text-navy small">
+                        E-mail ou nome de usuário
+                    </label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-end-0 text-secondary">
+                            <i class="bi bi-person"></i>
+                        </span>
+                        <input
+                            type="text"
+                            class="form-control border-start-0 bg-light"
+                            id="identificador"
+                            name="identificador"
+                            placeholder="voce@exemplo.com ou seu_usuario"
+                            value="{{ identificador if identificador else '' }}"
+                            required
+                            autofocus
+                        >
+                    </div>
+                </div>
+
+                <!-- Campo: Senha -->
+                <div class="mb-4">
+                    <label for="password" class="form-label fw-semibold text-navy small">
+                        Senha
+                    </label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-end-0 text-secondary">
+                            <i class="bi bi-lock"></i>
+                        </span>
+                        <input
+                            type="password"
+                            class="form-control border-start-0 bg-light"
+                            id="password"
+                            name="password"
+                            placeholder="Digite sua senha"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <!-- Botão de Envio -->
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-accent btn-lg fw-semibold shadow-sm">
+                        <i class="bi bi-box-arrow-in-right me-1"></i> Entrar
+                    </button>
+                </div>
+            </form>
+
+            <hr class="my-4">
+
+            <p class="text-center small text-secondary mb-0">
+                Ainda não possui conta?
+                <a href="/cadastro" class="fw-semibold text-navy text-decoration-none">
+                    Cadastrar investidor
+                </a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}
