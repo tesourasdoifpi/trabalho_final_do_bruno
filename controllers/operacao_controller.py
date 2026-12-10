@@ -6,12 +6,12 @@ def _usuario_autenticado():
     return session.get("username")
 
 
-def _extrair_dados_formulario(form, username_logado):
-    data = form.get("data").strip()
-    ativo = form.get("ativo").upper()
-    qtd_raw = form.get("quantidade").strip()
-    valor_raw = form.get("valor_unitario").strip().replace(",", ".")
-    tipo_raw = form.get("tipo_operacao").strip()
+def _extrair_dados_formulario(form):
+    data = form.get("data", "").strip()
+    ativo = form.get("ativo", "").strip().upper()
+    qtd_raw = form.get("quantidade", "").strip()
+    valor_raw = form.get("valor_unitario", "").strip().replace(",", ".")
+    tipo_raw = form.get("tipo_operacao", "").strip()
 
     try:
         quantidade = int(qtd_raw) if qtd_raw != "" else None
@@ -34,7 +34,7 @@ def _extrair_dados_formulario(form, username_logado):
         "quantidade": quantidade,
         "valor_unitario": valor_unitario,
         "tipo_operacao": tipo_operacao,
-        "username": username_logado,
+        "username": session.get("username"),
     }
 
 
@@ -46,10 +46,10 @@ def cadastrar_operacao():
         return redirect(url_for("login"))
 
     if request.method == "GET":
-        return render_template("operacoes/nova_operacao.html")
+        return render_template("private/nova_operacao.html")
 
     if request.method == "POST":
-        dados = _extrair_dados_formulario(request.form, username_logado)
+        dados = _extrair_dados_formulario(request.form)
         operacao = Operacao(dados)
 
         # operacao.save() já executa self.validate() internamente
@@ -66,7 +66,7 @@ def cadastrar_operacao():
             operacao.errors.append("Não foi possível salvar a operação no banco de dados.")
 
         return render_template(
-            "operacoes/nova_operacao.html",
+            "private/nova_operacao.html",
             errors=operacao.errors,
             dados=request.form,
         )

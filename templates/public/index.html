@@ -88,6 +88,15 @@
                             <i class="bi bi-box-arrow-in-right me-2"></i>Já tenho conta
                         </a>
                     </div>
+                    {% else %}
+                    <div class="d-flex flex-column flex-sm-row gap-3">
+                        <a href="/operacoes/nova" class="btn btn-accent btn-lg fw-semibold px-4 shadow-sm">
+                            <i class="bi bi-person-plus-fill me-2"></i>Cadastrar nova operação
+                        </a>
+                        <a href="#" class="btn btn-outline-navy btn-lg px-4">
+                            <i class="bi bi-box-arrow-in-right me-2"></i>Minhas operações
+                        </a>
+                    </div>
                     {% endif %}
                 </div>
 

@@ -31,8 +31,8 @@ def login():
         return render_template("public/login.html")
 
     if request.method == 'POST':
-        email = request.form.get('email')
-        password = request.form.get('password')  # confira se no HTML é 'password' ou 'senha'
+        email = request.form.get('email', '').strip().lower()
+        password = request.form.get('password', '')
         errors = []
 
         investidor = Investidor.buscar_por_email(email)
@@ -45,7 +45,6 @@ def login():
 
         errors.append("E-mail ou senha incorretos.")
         return render_template("public/login.html", errors=errors, email=email)
-    
 
 def logout():
     session.pop('username', None)
