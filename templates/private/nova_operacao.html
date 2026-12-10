@@ -1,0 +1,142 @@
+{% extends "public/index.html" %}
+
+{% block title %}Nova Operação{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-12 col-md-9 col-lg-6">
+        <div class="card border-0 shadow-lg rounded-4 p-4 p-md-5 preview-card">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h1 class="h3 fw-bold text-navy mb-1">Nova Operação</h1>
+                    <p class="small text-secondary mb-0">
+                        Investidor autenticado: <strong class="text-navy">@{{ session.get('username') }}</strong>
+                    </p>
+                </div>
+                <div class="feature-icon rounded-circle p-3">
+                    <i class="bi bi-currency-exchange fs-4"></i>
+                </div>
+            </div>
+
+            <!-- Mensagens de erro da classe Operacao (self.errors) -->
+            {% if errors %}
+            <div class="alert alert-danger border-0 rounded-3 py-2 px-3 small" role="alert">
+                <div class="fw-semibold mb-1">
+                    <i class="bi bi-exclamation-triangle-fill me-1"></i> Corrija os itens abaixo:
+                </div>
+                <ul class="mb-0 ps-3">
+                    {% for error in errors %}
+                    <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+
+            <form action="{{ url_for('cadastrar_operacao') }}" method="POST" novalidate>
+                <div class="row g-3">
+                    <!-- Tipo de Operação -->
+                    <div class="col-md-6">
+                        <label for="tipo_operacao" class="form-label fw-semibold text-navy small">
+                            Tipo de Operação
+                        </label>
+                        <select class="form-select bg-light" id="tipo_operacao" name="tipo_operacao" required>
+                            <option value="" disabled {{ 'selected' if not dados or not dados.get('tipo_operacao') }}>
+                                Selecione...
+                            </option>
+                            <option value="1" {{ 'selected' if dados and dados.get('tipo_operacao') == '1' }}>
+                                1 - Compra
+                            </option>
+                            <option value="2" {{ 'selected' if dados and dados.get('tipo_operacao') == '2' }}>
+                                2 - Venda
+                            </option>
+                        </select>
+                    </div>
+
+                    <!-- Data da Operação -->
+                    <div class="col-md-6">
+                        <label for="data" class="form-label fw-semibold text-navy small">
+                            Data da Operação
+                        </label>
+                        <input
+                            type="date"
+                            class="form-control bg-light"
+                            id="data"
+                            name="data"
+                            value="{{ dados.get('data') if dados else '' }}"
+                            required
+                        >
+                    </div>
+
+                    <!-- Código do Ativo -->
+                    <div class="col-md-4">
+                        <label for="ativo" class="form-label fw-semibold text-navy small">
+                            Código do Ativo
+                        </label>
+                        <input
+                            type="text"
+                            class="form-control bg-light text-uppercase"
+                            id="ativo"
+                            name="ativo"
+                            placeholder="Ex: PETR4"
+                            maxlength="6"
+                            value="{{ dados.get('ativo') if dados else '' }}"
+                            required
+                        >
+                        <div class="form-text">4 letras + 1 ou 2 números.</div>
+                    </div>
+
+                    <!-- Quantidade -->
+                    <div class="col-md-4">
+                        <label for="quantidade" class="form-label fw-semibold text-navy small">
+                            Quantidade
+                        </label>
+                        <input
+                            type="number"
+                            class="form-control bg-light"
+                            id="quantidade"
+                            name="quantidade"
+                            min="1"
+                            step="1"
+                            placeholder="Ex: 100"
+                            value="{{ dados.get('quantidade') if dados else '' }}"
+                            required
+                        >
+                    </div>
+
+                    <!-- Valor Unitário -->
+                    <div class="col-md-4">
+                        <label for="valor_unitario" class="form-label fw-semibold text-navy small">
+                            Valor Unitário (R$)
+                        </label>
+                        <input
+                            type="number"
+                            class="form-control bg-light"
+                            id="valor_unitario"
+                            name="valor_unitario"
+                            min="0.01"
+                            step="0.01"
+                            placeholder="Ex: 38.50"
+                            value="{{ dados.get('valor_unitario') if dados else '' }}"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="alert alert-light border mt-4 mb-4 py-2 px-3 small text-secondary">
+                    <i class="bi bi-info-circle me-1 text-navy"></i>
+                    O <strong>valor bruto</strong>, as <strong>taxas (0,03%)</strong> e o <strong>valor líquido</strong> serão calculados automaticamente ao salvar.
+                </div>
+
+                <div class="d-flex flex-column flex-sm-row gap-2">
+                    <button type="submit" class="btn btn-accent btn-lg fw-semibold flex-grow-1 shadow-sm">
+                        <i class="bi bi-check2-circle me-1"></i> Registrar Operação
+                    </button>
+                    <a href="/" class="btn btn-outline-navy btn-lg px-4">
+                        Voltar
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

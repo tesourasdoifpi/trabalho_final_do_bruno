@@ -88,4 +88,10 @@ class Operacao:
             return dao.nova_operacao(self.dados)
         return False
 
- 
+    def update(self, operacao_id):
+        """Valida, recalcula os valores e atualiza uma operação existente."""
+        if self.validate():
+            dao = OperacaoDAO()
+            self.calcular_valores()
+            return dao.atualizar_operacao(operacao_id, self.dados)
+        return False
