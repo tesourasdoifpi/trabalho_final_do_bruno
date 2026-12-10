@@ -31,8 +31,8 @@ def login():
         return render_template("public/login.html")
 
     if request.method == 'POST':
-        email = request.form.get('email', '').strip().lower()
-        password = request.form.get('password', '')  # confira se no HTML é 'password' ou 'senha'
+        email = request.form.get('email')
+        password = request.form.get('password')  # confira se no HTML é 'password' ou 'senha'
         errors = []
 
         investidor = Investidor.buscar_por_email(email)

@@ -1,4 +1,4 @@
-from ..utils import codigo_valido
+from utils.validacao import codigo_valido
 from daos.operacao_dao import OperacaoDAO
 from .investidor import Investidor
 

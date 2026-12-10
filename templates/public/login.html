@@ -26,7 +26,7 @@
             <form action="/login" method="POST">
                 <!-- Campo: E-mail ou Username -->
                 <div class="mb-3">
-                    <label for="identificador" class="form-label fw-semibold text-navy small">
+                    <label for="email" class="form-label fw-semibold text-navy small">
                         E-mail ou nome de usuário
                     </label>
                     <div class="input-group">
@@ -36,10 +36,9 @@
                         <input
                             type="text"
                             class="form-control border-start-0 bg-light"
-                            id="identificador"
-                            name="identificador"
-                            placeholder="voce@exemplo.com ou seu_usuario"
-                            value="{{ identificador if identificador else '' }}"
+                            id="email"
+                            name="email"
+                            placeholder="voce@exemplo.com ou seu_usuario"                            
                             required
                             autofocus
                         >
